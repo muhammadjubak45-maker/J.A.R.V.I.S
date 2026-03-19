@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - Voice Enabled AI</title>
+    <link rel="stylesheet" href="style.css">
+    
+    </head>
+    <body>    
+    <div class="jarvis-bg"></div>    <div class="grid-overlay"></div>       
+    <!-- Header -->   
+    <header class="header">        <div class="brand">            <div class="jarvis-logo"></div>            <div class="brand-text">               
+    <h1>JARVIS</h1>                <span>Just A Rather Very Intelligent System</span>            </div>        </div>        <div class="voice-indicator idle" id="voiceIndicator">            <span class="status-pulse"></span>            <span id="voiceStatus">Voice Ready</span>        </div>    </header>   
+    <!-- Main Wrapper -->  
+    <div class="main-wrapper">       
+    
+    <!-- Sidebar -->       
+    <aside class="sidebar"><h3>System Configuration</h3>
+    <div class="setting-group">                <label class="setting-label">AI Integration</label>                <p class="setting-desc">Connect to cloud intelligence for advanced capabilities</p>                <input type="password" class="api-input" id="openaiKey" placeholder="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"
+    value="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">           
+    </div>                       
+    <div class="setting-group">                <label class="setting-label">Voice Settings</label>                <p class="setting-desc">Configure speech recognition and synthesis</p>               
+    <div class="voice-settings">                    <button class="voice-btn active" onclick="setVoice('male')" id="maleVoice">      
+    <span>👨</span>                        <span>MALE</span>                    </button>                    <button class="voice-btn" onclick="setVoice('female')" id="femaleVoice">                       
+    <span>👩</span>                        <span>FEMALE</span>                    </button>                </div>           
+    </div>                        
+    <button class="btn-jarvis" onclick="initializeJARVIS()">Initialize System</button>                      
+    <!-- FREE API RECOMMENDATION -->            
+    <div class="free-api-box">                <h4>🆓 RECOMMENDED FREE API</h4>                <p>
+        <strong>Groq API</strong> - The best free option for JARVIS</p>                <p>• 
+        <strong>Free tier:</strong> 1,000,000 tokens/month<br>                   • 
+        <strong>Speed:</strong> Extremely fast (near instant)<br>                   •
+        <strong>Models:</strong> Llama 3, Mixtral, Gemma<br>                   • 
+        <strong>No credit card required</strong></p>                <p>Get your key at:<br>                <a href="https://console.groq.com" target="_blank">console.groq.com</a></p>                                
+        <p style="margin-top: 0.75rem; padding-top: 0.75rem;
+        border-top: 1px solid rgba(0,212,255,0.2);">               
+        <strong>Alternative:</strong> <a href="https://openrouter.ai" target="_blank">OpenRouter</a> (free tier available)</p>            </div>                       
+        <div class="info-box" style="background: rgba(255, 0, 60, 0.05); border: 1px solid rgba(255, 0, 60, 0.2); border-radius: 20px; padding: 1.25rem; margin-top: 1.5rem;">                
+    <strong style="color: var(--jarvis-red); display: block; margin-bottom: 0.5rem; font-family: 'Orbitron', sans-serif;">Voice Commands</strong>               
+    <p style="font-size: 0.8125rem; color: rgba(255,255,255,0.7); line-height: 1.6;">                    Click the <span style="color: var(--jarvis-red);">🔴 red button</span> to speak to JARVIS.<br>                    Responses will be spoken aloud automatically.                </p>            </div>        </aside>        <!-- Chat Area -->        
+    <main class="chat-wrapper">            <!-- Messages -->            <div class="messages-container" id="messages">               
+    <div class="message ai">                    <div class="message-header">                        <span>◆</span> JARVIS <span>◆</span>                    </div>                    <div class="message-content">                       
+    <strong>Welcome back, sir.</strong><br><br>                        I am JARVIS, now equipped with voice interface capabilities. You may speak to me by clicking the microphone button, and I shall respond verbally.<br><br>                        For full intelligence capabilities, I recommend connecting the <strong>Groq API</strong>—it offers 1 million free tokens monthly with exceptional response speed.<br><br>                        How may I assist you today?                    </div>                    <div class="message-time">SYSTEM READY</div>                    
+    <div class="voice-controls">                        
+    <button class="voice-control-btn" onclick="speakMessage(this)">                            <span>🔊</span> SPEAK                        </button>                    </div>                </div>            </div>
+    <!-- JARVIS Visualizer -->            
+    <div class="jarvis-visualizer" id="jarvisVisualizer">                <div class="message-header">                    <span>◆</span> PROCESSING <span>◆</span>                </div>                <div class="visualizer-bars">                    <div class="v-bar"></div>                    <div class="v-bar"></div>                    <div class="v-bar"></div>                    <div class="v-bar"></div>                    <div class="v-bar"></div>                </div>            </div>                      
+    <!-- Input Section -->            
+    <div class="input-section">                
+    <!-- FAQ -->                
+    <div class="faq-container">                    <div class="faq-header">                        <span class="faq-title">⚡ QUICK COMMANDS</span>                       
+    <button class="faq-toggle" onclick="toggleFAQs(event)">HIDE</button>                    </div>                   
+    <div class="faq-chips" id="faqChips">                        
+    <span class="faq-chip" onclick="askFAQ('What is the weather today?')">Weather Update</span>                        <span class="faq-chip" onclick="askFAQ('Solve: 2x² + 5x - 3 = 0')">Mathematical Analysis</span>                        <span class="faq-chip" onclick="askFAQ('Explain quantum entanglement')">Physics Query</span>                        <span class="faq-chip" onclick="askFAQ('Debug Python script')">Code Debugging</span>                        <span class="faq-chip" onclick="askFAQ('Latest space discoveries')">Current Events</span>                      
+    <span class="faq-chip" onclick="askFAQ('Optimize productivity schedule')">Efficiency Protocol</span>                        
+    <span class="faq-chip" onclick="askFAQ('Explain CRISPR gene editing')">Biotechnology</span>                        <span class="faq-chip" onclick="askFAQ('Generate neural network code')">AI Development</span>                    </div>                </div>                               
+    <!-- Input with Voice -->                
+    <div class="input-wrapper">                    <textarea class="message-input" id="userInput" rows="1" placeholder="Speak or type your command, sir..." onkeydown="handleKeyDown(event)"></textarea>                    <div class="input-actions">                       
+    <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="Click to speak">                            
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>                                <line x1="12" y1="19" x2="12" y2="23"></line>                                <line x1="8" y1="23" x2="16" y2="23"></line>                            </svg>                        </button>                      
+    <button class="send-btn" id="sendBtn" onclick="sendCommand()">                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">                                <line x1="22" y1="2" x2="11" y2="13"></line>                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>                            </svg>                     
+    </button>        
+    </div>              
+    </div>           
+    </div>        
+    </main>   
+    </div>  
+    <!-- Modal -->   
+    <div class="modal-overlay" id="apiModal">        <div class="modal">            <h2>System Protocols</h2>                        
+    <table class="api-table">               
+    <thead>                   
+    <tr>                      
+    <th>Capability</th>                        
+    <th>Protocol</th>                        
+    <th>Status</th>                    </tr>                
+    </thead>                
+    <tbody>                  
+    <tr>                        <td>Voice Input/Output</td>                        <td>Web Speech API</td>                        <td><span class="tag free">FREE</span></td>                    </tr>                    
+    <tr>                        
+    <td>Basic Processing</td>                        
+    <td>Local Processing</td>                        
+    <td><span class="tag free">FREE</span></td>                   
+    </tr>                    
+    <tr>                       
+    <td>Advanced Intelligence</td>                        <td>Groq API</td>                        <td><span class="tag free">1M tokens/mo</span></td>                    </tr>                    
+    <tr>                       
+    <td>Alternative AI</td>                       
+    <td>OpenRouter</td>                       
+    <td><span class="tag free">Limited</span></td>                    </tr>                
+    </tbody>           
+    </table>                        <div style="background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 20px; padding: 1.5rem; margin-top: 1.5rem;">                <strong style="color: var(--jarvis-blue); font-family: 'Orbitron', sans-serif; font-size: 0.875rem; letter-spacing: 2px;">GROQ API SETUP</strong>                
+    <ol style="margin-top: 1rem; padding-left: 1.25rem; font-size: 0.9375rem; color: rgba(255,255,255,0.8); line-height: 2;">                    
+    <li>Visit <a href="https://console.groq.com" style="color: var(--jarvis-red);">console.groq.com</a></li>                    
+    <li>Create free account (no credit card)</li>                    
+    <li>Generate API key</li>                   
+    <li>Paste key in sidebar configuration</li>                    
+    <li>Enjoy 1,000,000 free tokens/month</li>                </ol>          
+    </div>                      
+    <button class="close-modal" onclick="closeModal()">Acknowledge</button> 
+    </div>    
+    </div>    
+
+<script src="script.js"></script>
+ </body>
+ </html>
