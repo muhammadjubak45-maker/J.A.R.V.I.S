@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[build.environment]
+  GROQ_API_KEY = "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"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
